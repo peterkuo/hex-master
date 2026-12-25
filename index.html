@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
-  <meta name="description" content="Hex — a calm, minimal offline strategy board game with 7x7, 9x9, and 11x11 boards, Pie Rule swap, 6-level MCTS+RAVE AI, study mode, endgame setup, and P2P online play.">
+  <meta name="description" content="Hex Master — the GPL-3.0 Grandmaster edition of Hex featuring calibrated L1–L5 MCTS+RAVE AI, Lv.6 HexHex 18-layer AlphaZero CNN, study mode, endgame setup, P2P online play, and 100% offline play across 18 languages.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hex Master">
+  <meta property="og:description" content="Grandmaster Hex with calibrated L1–L5 AI and Lv.6 HexHex 18-layer AlphaZero CNN. Play solo, local 2P, online P2P, study classics, or completely offline.">
+  <meta property="og:url" content="https://peterkuo.github.io/hex-master/">
   <title>Hex Master</title>
   <!-- web:head -->
   <link rel="canonical" href="https://peterkuo.github.io/hex-master/">
@@ -53,7 +57,7 @@
   <main class="layout">
     <header class="topbar">
       <div class="title-group">
-        <strong id="appTitle" data-text="title">Hex</strong>
+        <strong id="appTitle" data-text="title">Hex Master</strong>
         <span id="modeBadge" class="mode-badge"></span>
         <span class="version-line" dir="ltr"><small id="version"></small> <small class="author-tag">by TaiOne</small></span>
       </div>
@@ -84,6 +88,7 @@
           <span id="statusText"></span>
           <div class="status-right">
             <button id="pieSwapBtn" type="button" class="mini-pill accent-pill" hidden data-text="pieSwapBtn">⇄ Swap</button>
+            <button id="statusShareBtn" type="button" class="mini-pill accent-pill" hidden data-text="shareTitle">Share</button>
             <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
             <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
             <span id="statusMeta" dir="ltr"></span>
@@ -364,7 +369,8 @@
       <div id="shareQrBox" class="qr-box"></div>
       <p id="shareUrlText" class="share-url" dir="ltr"></p>
       <div class="btn-row">
-        <button id="shareCopyLinkBtn" type="button" class="small-btn primary-btn" data-text="copyLink">Copy link</button>
+        <button id="shareNativeBtn" type="button" class="small-btn primary-btn" data-text="shareAction">Share…</button>
+        <button id="shareCopyLinkBtn" type="button" class="small-btn" data-text="copyLink">Copy link</button>
         <button id="shareCopyRecordBtn" type="button" class="small-btn" data-text="copyRecord">Copy record</button>
       </div>
     </div>
@@ -380,6 +386,7 @@
     <section class="help-group">
       <p data-text="rulesText"></p>
       <p data-text="evalHelpText"></p>
+      <p class="shortcut-hint" data-text="shortcutsHelp"></p>
     </section>
 
     <section class="help-group prefs-box">
@@ -424,6 +431,13 @@
     </footer>
   </dialog>
 
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span id="errorBannerText" data-text="errorFallback">Something went wrong. Reload to continue safely.</span>
+    <div class="error-banner-actions">
+      <button id="errorResetBtn" type="button" class="small-btn danger-btn" data-text="errorReset">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="errorReload">Reload</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 </body>
 </html>

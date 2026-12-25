@@ -17,6 +17,7 @@
     openSession: () => ({ send: () => false, broadcastSpectators: () => {}, sendToSpectator: () => false, close: () => {}, isConnected: () => false })
   };
 
+  const STORAGE_SCHEMA_VERSION = 1;
   const STORAGE_PREFIX = CFG.id + '.';
   const LANG_KEY = STORAGE_PREFIX + 'language';
   const SOUND_KEY = STORAGE_PREFIX + 'sound';
@@ -34,6 +35,7 @@
   const statusMeta = $('statusMeta');
   const moveLog = $('moveLog');
   const pieSwapBtn = $('pieSwapBtn');
+  const statusShareBtn = $('statusShareBtn');
   const resumeAiBtn = $('resumeAiBtn');
   const backToStudyBtn = $('backToStudyBtn');
   const playBar = $('playBar');
@@ -57,6 +59,8 @@
   const pvpOppAssistBar = $('pvpOppAssistBar');
   const pvpDrawResignBar = $('pvpDrawResignBar');
   const appToast = $('appToast');
+  const errorBanner = $('errorBanner');
+  const statusBar = document.querySelector('.status-bar');
 
   // App state
   let langPref = 'auto';
@@ -139,14 +143,17 @@
   }
 
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(msg, anchorEl) {
     if (!appToast) return;
     appToast.textContent = msg;
+    clearTimeout(toastTimer);
+    clearTimeout(toastHideTimer);
     try {
       if (anchorEl && anchorEl.getBoundingClientRect) {
         const rect = anchorEl.getBoundingClientRect();
-        appToast.style.top = Math.max(10, Math.min(window.innerHeight - 48, rect.bottom + 6)) + 'px';
-        appToast.style.right = Math.max(10, Math.min(window.innerWidth - 160, window.innerWidth - rect.right)) + 'px';
+        appToast.style.top = Math.max(10, Math.min(window.innerHeight - 52, rect.bottom + 8)) + 'px';
+        appToast.style.right = Math.max(10, Math.min(window.innerWidth - 140, window.innerWidth - rect.right)) + 'px';
       } else {
         appToast.style.top = '14px';
         appToast.style.right = '14px';
@@ -156,15 +163,43 @@
       } else {
         appToast.style.display = 'block';
       }
+      void appToast.offsetWidth;
+      appToast.classList.add('is-visible');
     } catch {}
-    clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
+      appToast.classList.remove('is-visible');
+    }, 1560);
+    toastHideTimer = setTimeout(() => {
       try {
         if (typeof appToast.hidePopover === 'function' && appToast.matches(':popover-open')) appToast.hidePopover();
         else appToast.style.display = 'none';
       } catch {}
-    }, 2000);
+    }, 1820);
   }
+
+  let errorShown = false;
+  function showErrorFallback(errLike) {
+    if (!errorBanner || errorShown) return;
+    const msg = String(errLike && (errLike.message || errLike.reason || errLike) || '');
+    if (/ResizeObserver loop/i.test(msg)) return;
+    errorShown = true;
+    errorBanner.hidden = false;
+  }
+
+  function resetSettingsAndReload() {
+    try { localStorage.removeItem(LANG_KEY); } catch {}
+    try { localStorage.removeItem(SOUND_KEY); } catch {}
+    try { localStorage.removeItem(THEME_KEY); } catch {}
+    try { localStorage.removeItem(STATE_KEY); } catch {}
+    try { history.go(0); } catch {}
+  }
+
+  window.addEventListener('error', ev => {
+    if (ev && ev.message) showErrorFallback(ev.message);
+  });
+  window.addEventListener('unhandledrejection', ev => {
+    if (ev && ev.reason) showErrorFallback(ev.reason);
+  });
 
   function effectiveHumanSide() {
     // Role swap flips seats when state.swapped is true
@@ -258,6 +293,7 @@
       localStorage.setItem(THEME_KEY, theme);
       if (mode === 'ai' || mode === 'local') {
         localStorage.setItem(STATE_KEY, JSON.stringify({
+          schemaVersion: STORAGE_SCHEMA_VERSION,
           mode,
           aiLevel,
           humanSide,
@@ -271,24 +307,32 @@
   function loadLocalState() {
     try {
       const lp = localStorage.getItem(LANG_KEY);
-      if (lp) langPref = lp;
+      if (lp && (lp === 'auto' || messages[lp])) langPref = lp;
       const snd = localStorage.getItem(SOUND_KEY);
-      if (snd !== null) soundEnabled = snd !== '0';
+      if (snd === '0' || snd === '1') soundEnabled = snd !== '0';
       const th = localStorage.getItem(THEME_KEY);
       if (th === 'sage' || th === 'paper') theme = th;
       const saved = localStorage.getItem(STATE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.aiLevel >= 1 && parsed.aiLevel <= 6) aiLevel = parsed.aiLevel;
-        if (parsed.humanSide === Eng.RED || parsed.humanSide === Eng.BLUE) humanSide = parsed.humanSide;
-        if (parsed.localAssist) localAssist = parsed.localAssist;
-        if (parsed.mode === 'local' || parsed.mode === 'ai') mode = parsed.mode;
-        if (parsed.pos) {
-          const decoded = Eng.decodePosition(parsed.pos);
-          if (decoded) state = decoded;
+        if (parsed && typeof parsed === 'object') {
+          const schema = Number(parsed.schemaVersion) || 0;
+          if (schema <= STORAGE_SCHEMA_VERSION) {
+            const lv = Number(parsed.aiLevel);
+            if (Number.isInteger(lv) && lv >= 1 && lv <= 6) aiLevel = lv;
+            if (parsed.humanSide === Eng.RED || parsed.humanSide === Eng.BLUE) humanSide = parsed.humanSide;
+            if (['off', 'both', 'red', 'blue'].includes(parsed.localAssist)) localAssist = parsed.localAssist;
+            if (parsed.mode === 'local' || parsed.mode === 'ai') mode = parsed.mode;
+            if (typeof parsed.pos === 'string' && parsed.pos.length > 0) {
+              const decoded = Eng.decodePosition(parsed.pos);
+              if (decoded) state = decoded;
+            }
+          }
         }
       }
-    } catch {}
+    } catch {
+      // Safely degrade on corrupt JSON or blocked storage without breaking startup.
+    }
   }
 
   // Geometry helpers for pointy-top hex rhombus
@@ -334,6 +378,19 @@
     const geom = computeBoardGeometry(size);
     boardSvg.setAttribute('viewBox', `0 0 ${geom.width.toFixed(1)} ${geom.height.toFixed(1)}`);
     boardSvg.textContent = '';
+
+    // Tactile ceramic stone radial gradients (pure inline SVG, zero external refs)
+    const defs = svgEl('defs');
+    const redGrad = svgEl('radialGradient', { id: 'hexRedGrad', cx: '35%', cy: '32%', r: '70%' });
+    redGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#e06c5d' }));
+    redGrad.appendChild(svgEl('stop', { offset: '55%', 'stop-color': '#c04637' }));
+    redGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#8b291e' }));
+    const blueGrad = svgEl('radialGradient', { id: 'hexBlueGrad', cx: '35%', cy: '32%', r: '70%' });
+    blueGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#558fc3' }));
+    blueGrad.appendChild(svgEl('stop', { offset: '55%', 'stop-color': '#2e6496' }));
+    blueGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#1d4368' }));
+    defs.append(redGrad, blueGrad);
+    boardSvg.appendChild(defs);
 
     // Colored border strips (Red: Top & Bottom, Blue: Left & Right)
     const tl = geom.center(0, 0);
@@ -399,14 +456,21 @@
         cellsG.appendChild(poly);
 
         if (val !== Eng.EMPTY) {
-          const fill = val === Eng.RED ? 'var(--red)' : 'var(--blue)';
+          const stoneFill = val === Eng.RED ? 'url(#hexRedGrad)' : 'url(#hexBlueGrad)';
+          stonesG.appendChild(svgEl('circle', {
+            cx: (p.x + 0.6).toFixed(2),
+            cy: (p.y + 1.4).toFixed(2),
+            r: (geom.rHex * 0.67).toFixed(2),
+            fill: 'rgba(28, 26, 22, 0.22)',
+            'pointer-events': 'none'
+          }));
           const stone = svgEl('circle', {
             cx: p.x.toFixed(2),
             cy: p.y.toFixed(2),
             r: (geom.rHex * 0.66).toFixed(2),
-            fill,
-            stroke: winSet.has(idx) ? 'var(--win-gold)' : 'rgba(0,0,0,0.22)',
-            'stroke-width': winSet.has(idx) ? '2.6' : '1.2',
+            fill: stoneFill,
+            stroke: winSet.has(idx) ? 'var(--win-gold)' : 'rgba(0,0,0,0.2)',
+            'stroke-width': winSet.has(idx) ? '2.8' : '1.05',
             'pointer-events': 'none'
           });
           stonesG.appendChild(stone);
@@ -415,8 +479,9 @@
             stonesG.appendChild(svgEl('circle', {
               cx: p.x.toFixed(2),
               cy: p.y.toFixed(2),
-              r: (geom.rHex * 0.21).toFixed(2),
+              r: (geom.rHex * 0.22).toFixed(2),
               fill: '#ffffff',
+              'fill-opacity': '0.92',
               'pointer-events': 'none'
             }));
           }
@@ -512,6 +577,12 @@
       viewPly === null && Eng.canSwap(state) &&
       (mode === 'local' || (mode === 'ai' && state.turn === effectiveHumanSide()) || (mode === 'online' && pvpConnected && state.turn === effectivePvpSide()));
     pieSwapBtn.hidden = !showPie;
+
+    // R053 high-motivation settlement share button
+    if (statusShareBtn) statusShareBtn.hidden = !cur.over;
+    if (statusBar) statusBar.classList.toggle('is-over', !!cur.over);
+    statusText.classList.toggle('is-thinking', aiThinking && !cur.over && mode !== 'setup');
+    document.body.toggleAttribute('data-ai-thinking', aiThinking);
 
     // Resume AI button when reviewing history in Solo AI mode
     const showResumeAi = mode === 'ai' && !aiThinking && !cur.over &&
@@ -798,6 +869,20 @@
     }
   }
 
+  function shareCurrent(anchor) {
+    const url = buildShareUrl();
+    const title = t('title');
+    if (navigator.share) {
+      navigator.share({ title, text: `${title} · ${statusText.textContent || ''}`.trim(), url })
+        .catch(err => {
+          if (err && err.name === 'AbortError') return;
+          copyText(url, anchor);
+        });
+      return;
+    }
+    copyText(url, anchor);
+  }
+
   function fallbackCopy(text, anchor) {
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -961,6 +1046,10 @@
       const key = el.getAttribute('data-placeholder');
       if (key) el.setAttribute('placeholder', t(key));
     });
+    if (quickShareBtn) { quickShareBtn.setAttribute('aria-label', t('shareTitle')); quickShareBtn.setAttribute('title', t('shareTitle')); }
+    if (helpBtn) { helpBtn.setAttribute('aria-label', t('help')); helpBtn.setAttribute('title', t('help')); }
+    if (languageSelect) languageSelect.setAttribute('aria-label', t('auto'));
+    document.querySelectorAll('.icon-close').forEach(btn => btn.setAttribute('aria-label', t('close')));
     populateLanguages();
     populateLevels();
     renderAll();
@@ -1006,8 +1095,30 @@
       $('shareDialog').showModal();
     });
 
+    if ($('shareNativeBtn')) $('shareNativeBtn').addEventListener('click', e => shareCurrent(e.currentTarget));
+    if (statusShareBtn) statusShareBtn.addEventListener('click', e => shareCurrent(e.currentTarget));
     $('shareCopyLinkBtn').addEventListener('click', e => copyText(buildShareUrl(), e.currentTarget));
     $('shareCopyRecordBtn').addEventListener('click', e => copyText(Eng.encodePosition(activeBoardState()), e.currentTarget));
+
+    if ($('errorResetBtn')) $('errorResetBtn').addEventListener('click', resetSettingsAndReload);
+    if ($('errorReloadBtn')) $('errorReloadBtn').addEventListener('click', () => { try { history.go(0); } catch {} });
+
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented) return;
+      if (e.key === 'Escape') {
+        if (!pvpDrawResignBar.hidden) pvpDrawResignBar.hidden = true;
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if (e.key === '?') {
+        if (!document.querySelector('dialog[open]')) {
+          e.preventDefault();
+          $('helpDialog').showModal();
+        }
+      }
+    });
 
     pieSwapBtn.addEventListener('click', () => {
       if (Eng.canSwap(state)) applyAndAdvance({ swap: true, idx: -1 });

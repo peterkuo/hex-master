@@ -2,7 +2,8 @@
 
 // Adapt this guard when replacing the counter. Preserve any work in progress.
 function canApplyUpdate() {
-  return count === 0;
+  if (typeof count !== 'undefined') return count === 0;
+  return !document.body?.hasAttribute('data-ai-thinking');
 }
 
 const installedMode = navigator.standalone === true ||

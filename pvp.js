@@ -385,7 +385,7 @@ const BoardPvP = (() => {
           }
         } else if (msg.type === 'OFFER' && role === 'host') {
           handleHostOffer(msg['src'], msg.payload);
-        } else if (msg.type === 'ANSWER' && role === 'guest') {
+        } else if (msg.type === 'ANSWER' && (role === 'guest' || role === 'spectator')) {
           handleGuestAnswer(msg.payload);
         } else if (msg.type === 'CANDIDATE') {
           handleCandidate(msg['src'], msg.payload);
@@ -438,7 +438,7 @@ const BoardPvP = (() => {
     }
 
     function send(obj) {
-      if (closed || !connected || !dc || dc.readyState !== 'open') return false;
+      if (closed || role === 'spectator' || !connected || !dc || dc.readyState !== 'open') return false;
       try {
         dc.send(JSON.stringify(obj));
         return true;
@@ -504,6 +504,7 @@ const BoardPvP = (() => {
     normalizeRules,
     canUseAssist,
     assistCapToEvalOptions,
+    openSession,
     createRoom: (gameFamily, roomCode, cb) => openSession('host', gameFamily, roomCode, cb),
     joinRoom: (gameFamily, roomCode, cb) => openSession('guest', gameFamily, roomCode, cb)
   };

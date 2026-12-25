@@ -290,7 +290,7 @@ test('archive index is complete, newest first, with isolated, fixed, licensed co
     const html = read('history/'+file);
     assert.ok(html.includes("const RELEASE = '"+version+"';"));
     assert.match(html,/Content-Security-Policy.*default-src 'none'/);
-    assert.match(html,/MIT License/);
+    assert.match(html,/GNU GENERAL PUBLIC LICENSE/);
     assert.doesNotMatch(html,/serviceWorker|goatcounter|indexedDB|sessionStorage|\bfetch\s*\(/i);
     for (const call of html.matchAll(/localStorage\.\w+\((.*)/g)) {
       assert.ok(call[1].startsWith("'archive:hex-master:"+version+":' + "),file);
@@ -327,4 +327,28 @@ test('qr.js helper must be called directly instead of QrEncode.encodeQR', () => 
   for (const file of targets) {
     assert.doesNotMatch(read(file), /\bQrEncode\.encodeQR\b/, file + ' must call QrEncode(url, ...) directly');
   }
+});
+
+test('R2 baseline: Open Graph, design tokens, reduced motion, schemaVersion, error hatch, share and PvP export', () => {
+  const html = read('index.html');
+  const css = read('style.css');
+  const app = read('app.js');
+  const pvp = read('pvp.js');
+  assert.match(html, /<meta property="og:type" content="website">/);
+  assert.match(html, /<meta property="og:title" content="[^"]+">/);
+  assert.match(html, /<meta property="og:description" content="[^"]+">/);
+  assert.match(html, /id="errorBanner"/);
+  assert.match(html, /id="shareNativeBtn"/);
+  assert.match(html, /id="statusShareBtn"/);
+  for (const tok of ['--bg:', '--surface:', '--ink:', '--accent:', '--line:', '--radius:', '--tap-min:']) {
+    assert.ok(css.includes(tok), 'Missing CSS token ' + tok);
+  }
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(app, /schemaVersion/);
+  assert.match(app, /unhandledrejection/);
+  assert.match(app, /navigator\.share/);
+  assert.doesNotMatch(app, /localStorage\.clear\(/);
+  assert.match(pvp, /\bopenSession\s*,/);
+  assert.match(pvp, /role === 'guest' \|\| role === 'spectator'/);
 });

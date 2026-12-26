@@ -352,3 +352,43 @@ test('R2 baseline: Open Graph, design tokens, reduced motion, schemaVersion, err
   assert.match(pvp, /\bopenSession\s*,/);
   assert.match(pvp, /role === 'guest' \|\| role === 'spectator'/);
 });
+
+test('REVIEW v003 fixes: async CNN+MCTS API, profile differentiation, free-form size inference, keyboard & R099/R100', async () => {
+  const req = createRequire(import.meta.url);
+  const Eng = req('../engine.js');
+  const AI = req('../ai.js');
+  const NN = req('../vendor/hexhex-nn.js');
+  assert.equal(typeof AI.chooseMoveAsync, 'function');
+  assert.equal(typeof AI.evaluateMovesAsync, 'function');
+  assert.equal(typeof NN.inferProbsAsync, 'function');
+
+  // Free-form move list size inference (7x7 vs 9x9 vs 11x11)
+  assert.equal(Eng.decodePosition('a1 b2 g7').size, 7);
+  assert.equal(Eng.decodePosition('a1 h8').size, 9);
+  assert.equal(Eng.decodePosition('a1 k11').size, 11);
+
+  // Async move & evaluation determinism + abort support + Swap evaluation on ply 1
+  const st11 = Eng.createState({ size: 11, pieRule: true });
+  Eng.applyMove(st11, { idx: Eng.coordToCell('f6', 11) });
+  const evalFast = await AI.evaluateMovesAsync(Eng.cloneState(st11), 6, { profile: 'fast' });
+  const evalDeep = await AI.evaluateMovesAsync(Eng.cloneState(st11), 6, { profile: 'deep' });
+  const evalMax = await AI.evaluateMovesAsync(Eng.cloneState(st11), 6, { profile: 'ultra', sims: 200 });
+  assert.ok(evalFast.length > 0 && evalDeep.length > 0 && evalMax.length > 0);
+  assert.ok(evalDeep.some(e => e.swap), 'Ply-1 evaluation must include Pie Rule Swap score');
+
+  const abortedSig = { aborted: true };
+  assert.equal(await AI.chooseMoveAsync(Eng.cloneState(st11), 6, { signal: abortedSig }), null);
+
+  const mvSync = AI.chooseMove(Eng.cloneState(st11), 6);
+  const mvAsync = await AI.chooseMoveAsync(Eng.cloneState(st11), 6);
+  assert.deepEqual(mvAsync, mvSync, 'chooseMoveAsync must match chooseMove deterministically');
+
+  // UI/UX checks: localizedField en-first fallback, keyboard cell focus, inline confirm, #language in helpDialog
+  const app = read('app.js');
+  const html = read('index.html');
+  assert.match(app, /obj\[currentLang\] \|\| obj\.en \|\| obj\['zh-TW'\]/);
+  assert.match(app, /tabindex:\s*'0'/);
+  assert.match(app, /armOrConfirm/);
+  assert.match(html, /<dialog id="helpDialog"[\s\S]*?id="language"[\s\S]*?<\/dialog>/);
+  assert.match(html, /id="pvpExitSpecBtn"/);
+});

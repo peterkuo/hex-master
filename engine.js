@@ -469,7 +469,7 @@ const HexEngine = (() => {
       if (c < 0 || r < 0 || c >= 11 || r >= 11) return null;
       maxCoord = Math.max(maxCoord, c, r);
     }
-    const size = 11;
+    const size = maxCoord < 7 ? 7 : maxCoord < 9 ? 9 : 11;
     const st = createState({ size, pieRule: true });
     for (const tok of cleaned) {
       if (tok.toLowerCase() === 'swap') {

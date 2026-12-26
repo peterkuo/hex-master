@@ -10,7 +10,7 @@
 - **R2 規範升級特記（2026-12-25）**：本輪依使用者全權委任完成 `webapp-kit` `d6540e5` 升級與 UI 打磨（未動 `../hex` 與 `webApps` 公開清單）；若在 `../hex` 跟上之前執行 `tools/sync-ui.mjs`，會覆蓋本輪共用 UI 修正。
 
 ## 檔案分工、資料保存、版本與快取機制
-- **目前版本**：`v002`（已封存上一版 `v001` 至 `history/v001.html` 與 `history/index.json`）。
+- **目前版本**：`v003`（上一版 `v001` 封存於 `history/v001.html` 與 `history/index.json`）。
 - **本機儲存**：`hex-master.language`、`hex-master.sound`、`hex-master.theme`、`hex-master.state`（含 `schemaVersion: 1` 與欄位驗證；全程 `try/catch`＋損毀 JSON 安全降級；不使用 `localStorage.clear()` 以相容歷史單檔鍵前綴隔離）。
 - **離線與更新**：Service Worker（`sw.js`）雙軌隔離瀏覽器／主畫面安裝快取；`nn-loader.js`、`pvp.js`、`site.js`、`download.js`、`versions.js` 排除於 `offline.html`。
 
@@ -30,9 +30,17 @@
   3. `tools/verify.mjs` 封存授權檢查誤寫死 `/MIT License/`（改為 `/GNU GENERAL PUBLIC LICENSE/`）。
 - **CI 與知識庫**：新增 `.github/workflows/verify.yml`（`verify.mjs` + `calibrate-levels.mjs` + Playwright `tools/smoke.mjs` + Pages 線上煙霧檢查）；升級四層 `docs/KNOWLEDGE.md`（≤ 150 行）。
 
+## v003 審查修繕亮點（依 `docs/REVIEW.md` Top 3 與關鍵 Bug，2026-12-26）
+- **真非同步 CNN+MCTS 推論與取消雙重重算**：`vendor/hexhex-nn.js` 新增分片非同步 `inferProbsAsync`（每 3 層讓出主執行緒，完全相容 `offline.html` 與嚴格 CSP），`ai.js` 補齊 `chooseMoveAsync` / `evaluateMovesAsync` 與真 CNN Pie Rule 評估；`app.js` `applyAndAdvance()` 輪到 AI 時跳過冗餘評估，徹底消除雙重推論與主執行緒凍結。
+- **修好 11×11 `Fast` / `Deep` / `Max` 檔位差異與 Swap 勝率**：`fast` 為單次 CNN、`deep` 為 180° 旋轉平均 CNN、`ultra`（Max）加入 MCTS 戰術驗證融合（0.78×CNN + 0.22×MCTS）；第 1 手 `◎ 評估` 計算並於 `#pieSwapBtn` 顯示 Swap 勝率。
+- **細節 Bug 與操作體驗**：修正 `localizedField()` 英文優先備援（救回 14 國打譜可讀性）；放大 11×11 `◎ 評估` SVG 氣泡與字級；為 `.hex-cell` 補上 `tabindex="0"` 與鍵盤 Enter/Space 落子；`#setupClearBtn`、`#pvpBarResignBtn` 加上 R099 兩段式 inline 確認；`#setupStartBtn` 阻擋已分勝負殘局；修正 `engine.js` 自由棋譜尺寸自動推斷（7/9/11）與線上 `undo` 觀戰同步。
+- **主頁 80/20 減法與 CNN 顯性化**：將 `#language` 移入 `#helpDialog` 偏好設定、`.mini-pill` 高度對齊 `--tap-min: 44px`（R100）、`Local 2P` 停用無效 `#swapBtn`、新增觀戰一鍵退出 `#pvpExitSpecBtn`、接通 `#pvpRulesSummary` 與 `#pvpOppAssistBar`、顯性化 `CNN`/`MCTS` 狀態標記並升級終局分享文案。
+
 ## 已測項目與結果、實機待測項目
-- `node --test tools/verify.mjs`：**19/19 PASS**（含 R2 靜態檢查與 `history/v001.html` 隔離驗證）。
-- `node tools/calibrate-levels.mjs`：**PASS**（11×11 Lv.6 確定性 `[61,61,61,61,61]`、P95 `207.7ms`；對 Lite Lv.5 **6/8（75.0%）**、P95 `251.3ms`）。
+- `node --test tools/verify.mjs`：**20/20 PASS**（含 v003 非同步推論、檔位差異、尺寸推斷與 R099/R100 回歸測試）。
+- `node tools/calibrate-levels.mjs`：**PASS**（11×11 Lv.6 確定性 `[61,61,61,61,61]`、P95 `220.6ms`；對 Lite Lv.5 **6/8（75.0%）**、P95 `287.3ms`）。
+- `stability-lint hex-master`：**PASS**（0 error, 0 warn）。
+- `stability-smoke hex-master`：**PASS**（5/5 gates）。
 - 暫存無頭 Chrome CDP 煙霧測試（測畢已刪除）：
   - 桌面 `1280×800`：0 錯誤、0px 溢出、所有主按鍵 ≥ 44×44px、OG 完備、`BoardPvP.openSession` 可用、`localStorage` `schemaVersion: 1` 重整還原＋損毀 JSON 降級、R053 分享＋QR＋1.8s Toast 淡出、`?`/`Esc`、`zh-TW`/`zh-CN`、錯誤逃生出口全 PASS。
   - 手機 `390×844`：0 錯誤、0px 溢出、所有頂部與操作按鈕 ≥ 44px 且不超寬。

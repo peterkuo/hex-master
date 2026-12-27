@@ -858,6 +858,119 @@ for (const [k, v] of Object.entries(MASTER_OVERRIDES)) {
   if (messages[k]) Object.assign(messages[k], v);
 }
 
+
+const R163_PATCH = {
+  "en": {
+    "otherApps": "Other apps",
+    "bgThemeLabel": "Page background",
+    "bgThemeCustom": "Custom background color",
+    "evalBasisNote": "Against Lv.1–5, win rate reflects expected score vs that AI level. Against Lv.6, 2P, or Study it shows objective search evaluation."
+  },
+  "zh-TW": {
+    "otherApps": "其他工具",
+    "bgThemeLabel": "頁面與功能區護眼配色",
+    "bgThemeCustom": "自訂背景顏色",
+    "evalBasisNote": "對 Lv.1–5 時勝率會依對手難度換算預期勝率；對 Lv.6、雙人或打譜則顯示客觀引擎評估。"
+  },
+  "zh-CN": {
+    "otherApps": "其他工具",
+    "bgThemeLabel": "页面与功能区护眼配色",
+    "bgThemeCustom": "自定义背景颜色",
+    "evalBasisNote": "对 Lv.1–5 时胜率会依对手难度换算预期胜率；对 Lv.6、双人或打谱则显示客观引擎评估。"
+  },
+  "ja": {
+    "otherApps": "他のアプリ",
+    "bgThemeLabel": "背景とパネル配色",
+    "bgThemeCustom": "カスタム背景色",
+    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。"
+  },
+  "ko": {
+    "otherApps": "다른 앱",
+    "bgThemeLabel": "배경 및 패널 색상",
+    "bgThemeCustom": "사용자 지정 배경색",
+    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다."
+  },
+  "es": {
+    "otherApps": "Otras apps",
+    "bgThemeLabel": "Fondo de página",
+    "bgThemeCustom": "Color de fondo personalizado",
+    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva."
+  },
+  "pt": {
+    "otherApps": "Outros apps",
+    "bgThemeLabel": "Fundo da página",
+    "bgThemeCustom": "Cor de fundo personalizada",
+    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva."
+  },
+  "fr": {
+    "otherApps": "Autres applis",
+    "bgThemeLabel": "Arrière-plan de la page",
+    "bgThemeCustom": "Couleur de fond personnalisée",
+    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective."
+  },
+  "de": {
+    "otherApps": "Weitere Apps",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgThemeCustom": "Eigene Hintergrundfarbe",
+    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung."
+  },
+  "it": {
+    "otherApps": "Altre app",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgThemeCustom": "Colore di sfondo personalizzato",
+    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva."
+  },
+  "ru": {
+    "otherApps": "Другие приложения",
+    "bgThemeLabel": "Фон страницы",
+    "bgThemeCustom": "Свой цвет фона",
+    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка."
+  },
+  "tr": {
+    "otherApps": "Diğer uygulamalar",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgThemeCustom": "Özel arka plan rengi",
+    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir."
+  },
+  "ar": {
+    "otherApps": "تطبيقات أخرى",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgThemeCustom": "لون خلفية مخصص",
+    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية."
+  },
+  "hi": {
+    "otherApps": "अन्य ऐप्स",
+    "bgThemeLabel": "पृष्ठभूमि रंग",
+    "bgThemeCustom": "कस्टम पृष्ठभूमि रंग",
+    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।"
+  },
+  "bn": {
+    "otherApps": "অন্যান্য অ্যাপ",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgThemeCustom": "কাস্টম পটভূমির রঙ",
+    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।"
+  },
+  "id": {
+    "otherApps": "Aplikasi lain",
+    "bgThemeLabel": "Latar halaman",
+    "bgThemeCustom": "Warna latar kustom",
+    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif."
+  },
+  "vi": {
+    "otherApps": "Ứng dụng khác",
+    "bgThemeLabel": "Màu nền trang",
+    "bgThemeCustom": "Màu nền tùy chỉnh",
+    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan."
+  },
+  "th": {
+    "otherApps": "แอปอื่น ๆ",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgThemeCustom": "สีพื้นหลังกำหนดเอง",
+    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง"
+  }
+};
+for (const [k, v] of Object.entries(R163_PATCH)) { if (messages[k]) Object.assign(messages[k], v); }
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { messages, LANGUAGE_NAMES, detectLanguage };
 }

@@ -10,7 +10,14 @@
 - **R2 規範升級特記（2026-12-25）**：本輪依使用者全權委任完成 `webapp-kit` `d6540e5` 升級與 UI 打磨（未動 `../hex` 與 `webApps` 公開清單）；若在 `../hex` 跟上之前執行 `tools/sync-ui.mjs`，會覆蓋本輪共用 UI 修正。
 
 ## 檔案分工、資料保存、版本與快取機制
-- **目前版本**：`v003`（上一版 `v001` 封存於 `history/v001.html` 與 `history/index.json`）。
+- **目前版本**：`v004`（Wave 2 對齊棋類 `v2` 憲法與 `R163` 護眼配色；`v001` 封存於 `history/v001.html` 與 `history/index.json`）。
+
+## Wave 2 對齊紀錄（`v004`，2026-12-27）
+- 補齊全域 `[hidden] { display: none !important; }`（R105）、`#helpDialog` 移為首個 `<dialog>`（R168）、精確 `https://peterkuo.github.io/webApps/` 回主頁連結（置於 `<!-- web:install -->` 外，R110；同步於 `tools/verify.mjs` 與 `tools/history.mjs` 精確白名單排除）、`t(key)` 安全 fallback（R095）。
+- 手機直向（`≤860px`）修正 `.topbar` 折兩行破版（`80px` → 單行 `≤52px`）、`.workspace { flex: 0 0 auto; }`、`.board-stage { flex: 0 0 auto; }`、`#playBar button` 鎖 `44px–56px`（`mobile-vertical-overlap` 全過）。
+- 新增 **R163 護眼背景與功能區配色**（6 組校準預設色票＋自訂 `<input type="color">`，WCAG 亮度推導並持久化於 `hex-master.bgTheme`/`hex-master.bgCustom`，深色模式微降棋盤亮度 `brightness(0.93)`；補齊 18 語系翻譯）。
+- 新增 `#evalBar` 細長勝率條（不擠移棋盤 `0px`）、猜招自動暫停評估防洩題；未改動 `ai.js` / `lite-ai.js` / `vendor/` / `nn-loader.js` / `engine.js` / `pvp.js` / `config.js`（HexHex 18 層 CNN 權重與推論完全保留）。
+- 驗收：`offline.html`（`v004`）已重建、`verify.mjs` **20/20 PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **8/8 gates PASS**。
 - **本機儲存**：`hex-master.language`、`hex-master.sound`、`hex-master.theme`、`hex-master.state`（含 `schemaVersion: 1` 與欄位驗證；全程 `try/catch`＋損毀 JSON 安全降級；不使用 `localStorage.clear()` 以相容歷史單檔鍵前綴隔離）。
 - **離線與更新**：Service Worker（`sw.js`）雙軌隔離瀏覽器／主畫面安裝快取；`nn-loader.js`、`pvp.js`、`site.js`、`download.js`、`versions.js` 排除於 `offline.html`。
 

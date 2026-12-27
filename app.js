@@ -22,12 +22,16 @@
   const LANG_KEY = STORAGE_PREFIX + 'language';
   const SOUND_KEY = STORAGE_PREFIX + 'sound';
   const THEME_KEY = STORAGE_PREFIX + 'theme';
+  const BG_THEME_KEY = STORAGE_PREFIX + 'bgTheme';
+  const BG_CUSTOM_KEY = STORAGE_PREFIX + 'bgCustom';
   const STATE_KEY = STORAGE_PREFIX + 'state';
 
   const $ = id => document.getElementById(id);
 
   // DOM refs
   const boardSvg = $('boardSvg');
+  const evalBar = $('evalBar');
+  const evalBarFill = $('evalBarFill');
   const levelSelect = $('levelSelect');
   const languageSelect = $('language');
   const modeBadge = $('modeBadge');
@@ -69,6 +73,71 @@
   let currentLang = 'en';
   let soundEnabled = true;
   let theme = 'paper';
+  let bgTheme = 'warm';
+  let bgCustom = '#f4f1e8';
+  let evalBeforeGuess = false;
+
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', surfaceAlt: '#ece7da', ink: '#2c2a26', muted: '#5b564d', line: '#d7d0c0', accent: '#38574a', accentInk: '#ffffff', danger: '#a83c32', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', surfaceAlt: '#d5cebe', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', danger: '#a02e26', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', surfaceAlt: '#c8d6c9', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', danger: '#9e2e26', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', surfaceAlt: '#c8d2dc', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', danger: '#9e2e26', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', surfaceAlt: '#3a332b', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', danger: '#c95046', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', surfaceAlt: '#2a312e', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', danger: '#c95046', dark: true }
+  };
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      surfaceAlt: sh(dark ? 26 : -14),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentInk: dark ? '#101814' : '#ffffff',
+      danger: dark ? '#c95046' : '#a83c32',
+      dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--surface-alt', p.surfaceAlt);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--border', p.line);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--danger', p.danger);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', sw.dataset.bgTheme === key ? 'true' : 'false');
+    }
+    const picker = $('bgColorPicker');
+    if (picker) picker.value = key === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+  }
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'spectate' | 'study' | 'setup'
   let aiLevel = CFG.defaultLevel || 3;
   let humanSide = Eng.RED;
@@ -135,7 +204,7 @@
 
   function t(key) {
     const dict = messages[currentLang] || messages.en;
-    return dict[key] || messages.en[key] || key;
+    return dict[key] || (messages.en && messages.en[key]) || '';
   }
 
   function localizedField(obj) {
@@ -206,6 +275,8 @@
     try { localStorage.removeItem(LANG_KEY); } catch {}
     try { localStorage.removeItem(SOUND_KEY); } catch {}
     try { localStorage.removeItem(THEME_KEY); } catch {}
+    try { localStorage.removeItem(BG_THEME_KEY); } catch {}
+    try { localStorage.removeItem(BG_CUSTOM_KEY); } catch {}
     try { localStorage.removeItem(STATE_KEY); } catch {}
     try { history.go(0); } catch {}
   }
@@ -310,6 +381,8 @@
       localStorage.setItem(LANG_KEY, langPref);
       localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0');
       localStorage.setItem(THEME_KEY, theme);
+      localStorage.setItem(BG_THEME_KEY, bgTheme);
+      localStorage.setItem(BG_CUSTOM_KEY, bgCustom);
       if (mode === 'ai' || mode === 'local') {
         localStorage.setItem(STATE_KEY, JSON.stringify({
           schemaVersion: STORAGE_SCHEMA_VERSION,
@@ -331,6 +404,10 @@
       if (snd === '0' || snd === '1') soundEnabled = snd !== '0';
       const th = localStorage.getItem(THEME_KEY);
       if (th === 'sage' || th === 'paper') theme = th;
+      const bt = localStorage.getItem(BG_THEME_KEY);
+      if (bt && ['warm', 'parchment', 'sage', 'slate', 'walnut', 'charcoal', 'custom'].includes(bt)) bgTheme = bt;
+      const bc = localStorage.getItem(BG_CUSTOM_KEY);
+      if (bc && /^#[0-9a-f]{6}$/i.test(bc)) bgCustom = bc;
       const saved = localStorage.getItem(STATE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -599,6 +676,18 @@
     } else {
       statusText.textContent = cur.turn === Eng.RED ? t('turnRed') : t('turnBlue');
       statusMeta.textContent = `${cur.size}×${cur.size}${metaSuffix} · #${cur.moves.length}`;
+    }
+
+    // Slim #evalBar (zero board shift)
+    if (evalBar && evalBarFill) {
+      if (showEval && evalCache.length > 0 && !cur.over && mode !== 'setup' && !(mode === 'study' && studyGuess) && canUseEval()) {
+        const wr = Math.max(0, Math.min(100, Number(evalCache[0].winRate) || 50));
+        const redPct = cur.turn === Eng.RED ? wr : (100 - wr);
+        evalBar.hidden = false;
+        evalBarFill.style.width = Math.max(2, Math.min(98, Math.round(redPct))) + '%';
+      } else {
+        evalBar.hidden = true;
+      }
     }
 
     // Pie Rule Swap button visibility (with live CNN win-rate badge when ◎ Evaluate is on)
@@ -1113,6 +1202,7 @@
   function applyTheme() {
     document.body.setAttribute('data-theme', theme);
     $('themeSelect').value = theme;
+    applyBgTheme(bgTheme, bgCustom);
   }
 
   // Wire UI events
@@ -1140,6 +1230,22 @@
       applyTheme();
       saveLocalState();
     });
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.addEventListener('click', () => {
+        bgTheme = sw.dataset.bgTheme;
+        applyBgTheme(bgTheme, bgCustom);
+        saveLocalState();
+      });
+    }
+    const bgPicker = $('bgColorPicker');
+    if (bgPicker) {
+      bgPicker.addEventListener('input', () => {
+        bgTheme = 'custom';
+        bgCustom = bgPicker.value;
+        applyBgTheme('custom', bgCustom);
+        saveLocalState();
+      });
+    }
 
     helpBtn.addEventListener('click', () => $('helpDialog').showModal());
 
@@ -1482,8 +1588,19 @@
     });
     $('studyGuessBtn').addEventListener('click', () => {
       studyGuess = !studyGuess;
+      if (studyGuess) {
+        evalBeforeGuess = showEval;
+        showEval = false;
+        evalCache = [];
+      } else if (evalBeforeGuess) {
+        showEval = true;
+        evalBeforeGuess = false;
+        computeEvalIfNeeded();
+      }
       $('studyStatus').textContent = studyGuess ? t('guessPrompt') : '';
       renderStudyBar();
+      renderStatus();
+      renderBoard();
     });
     $('studyTakeoverBtn').addEventListener('click', () => {
       stopStudyPlay();

@@ -300,7 +300,9 @@ const OVERRIDES = {
     updated: '已更新，重新開啟即可使用新版。',
     updateFailed: '檢查更新失敗。',
     versions: '歷史版本',
-    historyHelp: '已封存的歷史版本會以獨立離線單檔開啟。'
+    historyHelp: '已封存的歷史版本會以獨立離線單檔開啟。',
+    author: "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    feedback: "回報問題／建議／敲碗"
   },
   'zh-CN': {
     title: '六贯棋',
@@ -383,7 +385,9 @@ const OVERRIDES = {
     browserUpdates: '浏览器标签页联网时会自动检查最新版本。',
     download: '下载离线 HTML',
     downloadHelp: '下载独立单文件 HTML，离线也可完整使用。',
-    fixedVersion: '此离线单文件 HTML 固定为当前版本，即使联网也不会自动更新。'
+    fixedVersion: '此离线单文件 HTML 固定为当前版本，即使联网也不会自动更新。',
+    author: "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    feedback: "反馈问题／建议／许愿"
   },
   ja: {
     title: 'ヘックス',
@@ -411,7 +415,9 @@ const OVERRIDES = {
     updates: 'インストール版は「更新を確認」を押したときのみ更新されます。',
     browserUpdates: 'ブラウザ版はオンライン時に自動で更新を確認します。',
     downloadHelp: 'オフラインで動作する単一HTMLファイルを保存します。',
-    fixedVersion: 'この単一HTMLファイルは固定版で、オンラインでも自動更新されません。'
+    fixedVersion: 'この単一HTMLファイルは固定版で、オンラインでも自動更新されません。',
+    author: "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    feedback: "不具合報告・ご提案・リクエスト"
   },
   ko: {
     title: '헥스',
@@ -437,7 +443,9 @@ const OVERRIDES = {
     updates: '설치된 앱은 업데이트 확인을 누를 때만 업데이트됩니다.',
     browserUpdates: '브라우저 탭은 온라인일 때 자동으로 업데이트를 확인합니다.',
     downloadHelp: '오프라인으로 실행되는 단일 HTML 파일을 저장합니다.',
-    fixedVersion: '이 단일 HTML 파일은 고정 버전이며 온라인에서도 자동 업데이트되지 않습니다.'
+    fixedVersion: '이 단일 HTML 파일은 고정 버전이며 온라인에서도 자동 업데이트되지 않습니다.',
+    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    feedback: "문제 신고 / 제안 / 새 앱 요청"
   },
   es: {
     title: 'Hex',
@@ -462,7 +470,9 @@ const OVERRIDES = {
     updates: 'La app instalada solo se actualiza al pulsar Buscar actualizaciones.',
     browserUpdates: 'Las pestañas del navegador comprueban actualizaciones automáticamente.',
     downloadHelp: 'Guarda un archivo HTML independiente para jugar sin conexión.',
-    fixedVersion: 'Este archivo HTML independiente no se actualiza automáticamente aunque haya conexión.'
+    fixedVersion: 'Este archivo HTML independiente no se actualiza automáticamente aunque haya conexión.',
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    feedback: "Reportar problema / sugerencia / idea"
   },
   pt: {
     title: 'Hex',
@@ -487,7 +497,9 @@ const OVERRIDES = {
     updates: 'O app instalado só atualiza ao tocar em Verificar atualizações.',
     browserUpdates: 'As abas do navegador verificam atualizações automaticamente.',
     downloadHelp: 'Salve um arquivo HTML independente para usar offline.',
-    fixedVersion: 'Este arquivo HTML independente não atualiza automaticamente mesmo online.'
+    fixedVersion: 'Este arquivo HTML independente não atualiza automaticamente mesmo online.',
+    author: "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    feedback: "Relatar problema / sugestão / ideia"
   },
   fr: {
     title: 'Hex',
@@ -512,7 +524,9 @@ const OVERRIDES = {
     updates: 'L’application installée ne se met à jour que via Vérifier les mises à jour.',
     browserUpdates: 'Les onglets du navigateur vérifient les mises à jour automatiquement.',
     downloadHelp: 'Enregistrez un fichier HTML autonome utilisable hors ligne.',
-    fixedVersion: 'Ce fichier HTML autonome reste figé et ne se met pas à jour automatiquement.'
+    fixedVersion: 'Ce fichier HTML autonome reste figé et ne se met pas à jour automatiquement.',
+    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    feedback: "Signaler un bug / suggestion / idée"
   },
   de: {
     title: 'Hex',
@@ -537,7 +551,9 @@ const OVERRIDES = {
     updates: 'Installierte Apps aktualisieren nur nach Tippen auf Updates prüfen.',
     browserUpdates: 'Browser-Tabs prüfen online automatisch auf Updates.',
     downloadHelp: 'Speichert eine eigenständige HTML-Datei für die Offline-Nutzung.',
-    fixedVersion: 'Diese eigenständige HTML-Datei wird auch online nicht automatisch aktualisiert.'
+    fixedVersion: 'Diese eigenständige HTML-Datei wird auch online nicht automatisch aktualisiert.',
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    feedback: "Problem melden / Vorschlag / Wunsch"
   },
   it: {
     title: 'Hex',
@@ -562,7 +578,9 @@ const OVERRIDES = {
     updates: 'Le app installate si aggiornano solo toccando Controlla aggiornamenti.',
     browserUpdates: 'Le schede del browser controllano gli aggiornamenti automaticamente.',
     downloadHelp: 'Salva un file HTML autonomo utilizzabile offline.',
-    fixedVersion: 'Questo file HTML autonomo non si aggiorna automaticamente nemmeno online.'
+    fixedVersion: 'Questo file HTML autonomo non si aggiorna automaticamente nemmeno online.',
+    author: "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    feedback: "Segnala problema / suggerimento / idea"
   },
   ru: {
     title: 'Гекс',
@@ -587,7 +605,9 @@ const OVERRIDES = {
     updates: 'Установленное приложение обновляется только по кнопке Проверить обновления.',
     browserUpdates: 'Вкладки браузера проверяют обновления автоматически.',
     downloadHelp: 'Сохраните автономный HTML-файл для игры офлайн.',
-    fixedVersion: 'Этот автономный HTML-файл фиксирован и не обновляется автоматически.'
+    fixedVersion: 'Этот автономный HTML-файл фиксирован и не обновляется автоматически.',
+    author: "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    feedback: "Сообщить о проблеме / идея / пожелание"
   },
   tr: {
     title: 'Hex',
@@ -612,7 +632,9 @@ const OVERRIDES = {
     updates: 'Yüklü uygulama yalnızca Güncellemeleri denetle ile güncellenir.',
     browserUpdates: 'Tarayıcı sekmeleri çevrimiçiyken güncellemeleri otomatik denetler.',
     downloadHelp: 'Çevrimdışı çalışan tek bir HTML dosyası kaydedin.',
-    fixedVersion: 'Bu tek HTML dosyası sabittir ve çevrimiçi olsa bile otomatik güncellenmez.'
+    fixedVersion: 'Bu tek HTML dosyası sabittir ve çevrimiçi olsa bile otomatik güncellenmez.',
+    author: "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    feedback: "Sorun bildir / öneri / yeni uygulama isteği"
   },
   ar: {
     title: 'هيكس',
@@ -637,7 +659,9 @@ const OVERRIDES = {
     updates: 'لا يتم تحديث التطبيق المثبت إلا عند الضغط على التحقق من التحديثات.',
     browserUpdates: 'تتحقق علامات تبويب المتصفح من التحديثات تلقائيًا عند الاتصال.',
     downloadHelp: 'احفظ ملف HTML مستقل يعمل دون اتصال بالإنترنت.',
-    fixedVersion: 'ملف HTML المستقل هذا ثابت ولا يتحدث تلقائيًا حتى عند الاتصال.'
+    fixedVersion: 'ملف HTML المستقل هذا ثابت ولا يتحدث تلقائيًا حتى عند الاتصال.',
+    author: "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    feedback: "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   hi: {
     title: 'हेक्स',
@@ -662,7 +686,9 @@ const OVERRIDES = {
     updates: 'इंस्टॉल किया गया ऐप केवल अपडेट जाँचें दबाने पर अपडेट होता है।',
     browserUpdates: 'ब्राउज़र टैब ऑनलाइन होने पर अपने-आप अपडेट जाँचते हैं।',
     downloadHelp: 'ऑफ़लाइन खेलने के लिए एकल HTML फ़ाइल सहेजें।',
-    fixedVersion: 'यह एकल HTML फ़ाइल स्थिर है और ऑनलाइन होने पर भी स्वतः अपडेट नहीं होती।'
+    fixedVersion: 'यह एकल HTML फ़ाइल स्थिर है और ऑनलाइन होने पर भी स्वतः अपडेट नहीं होती।',
+    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    feedback: "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   bn: {
     title: 'হেক্স',
@@ -687,7 +713,9 @@ const OVERRIDES = {
     updates: 'ইনস্টল করা অ্যাপ কেবল আপডেট দেখুন চাপলে আপডেট হয়।',
     browserUpdates: 'ব্রাউজার ট্যাব অনলাইনে স্বয়ংক্রিয়ভাবে আপডেট পরীক্ষা করে।',
     downloadHelp: 'অফলাইনে খেলার জন্য একটি একক HTML ফাইল সংরক্ষণ করুন।',
-    fixedVersion: 'এই একক HTML ফাইলটি স্থির এবং অনলাইনেও স্বয়ংক্রিয়ভাবে আপডেট হয় না।'
+    fixedVersion: 'এই একক HTML ফাইলটি স্থির এবং অনলাইনেও স্বয়ংক্রিয়ভাবে আপডেট হয় না।',
+    author: "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    feedback: "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   id: {
     title: 'Hex',
@@ -712,7 +740,9 @@ const OVERRIDES = {
     updates: 'Aplikasi terpasang hanya diperbarui saat Anda mengetuk Periksa pembaruan.',
     browserUpdates: 'Tab browser memeriksa pembaruan otomatis saat daring.',
     downloadHelp: 'Simpan berkas HTML mandiri untuk bermain luring.',
-    fixedVersion: 'Berkas HTML mandiri ini tetap pada versi ini dan tidak diperbarui otomatis.'
+    fixedVersion: 'Berkas HTML mandiri ini tetap pada versi ini dan tidak diperbarui otomatis.',
+    author: "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    feedback: "Laporkan masalah / saran / ide aplikasi"
   },
   vi: {
     title: 'Cờ Hex',
@@ -737,7 +767,9 @@ const OVERRIDES = {
     updates: 'Ứng dụng đã cài chỉ cập nhật khi bạn nhấn Kiểm tra cập nhật.',
     browserUpdates: 'Tab trình duyệt tự động kiểm tra cập nhật khi trực tuyến.',
     downloadHelp: 'Lưu tệp HTML độc lập để chơi hoàn toàn ngoại tuyến.',
-    fixedVersion: 'Tệp HTML độc lập này cố định phiên bản và không tự cập nhật khi trực tuyến.'
+    fixedVersion: 'Tệp HTML độc lập này cố định phiên bản và không tự cập nhật khi trực tuyến.',
+    author: "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    feedback: "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   th: {
     title: 'เฮกซ์',
@@ -762,7 +794,9 @@ const OVERRIDES = {
     updates: 'แอปที่ติดตั้งจะอัปเดตเมื่อคุณแตะตรวจสอบอัปเดตเท่านั้น',
     browserUpdates: 'แท็บเบราว์เซอร์จะตรวจสอบอัปเดตอัตโนมัติเมื่อออนไลน์',
     downloadHelp: 'บันทึกไฟล์ HTML แบบสแตนด์อโลนเพื่อเล่นออฟไลน์ได้',
-    fixedVersion: 'ไฟล์ HTML แบบสแตนด์อโลนนี้จะไม่ถูกอัปเดตอัตโนมัติแม้เชื่อมต่ออินเทอร์เน็ต'
+    fixedVersion: 'ไฟล์ HTML แบบสแตนด์อโลนนี้จะไม่ถูกอัปเดตอัตโนมัติแม้เชื่อมต่ออินเทอร์เน็ต',
+    author: "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    feedback: "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
@@ -817,7 +851,9 @@ const MASTER_OVERRIDES = {
     title: 'Hex Master',
     lv6: 'Lv.6 Grandmaster',
     soloAiDesc: 'Lv.1–5 calibrated MCTS+RAVE tiers, plus Lv.6 Grandmaster & Evaluate powered by HexHex 18-layer AlphaZero CNN',
-    rulesText: 'Red connects Top to Bottom; Blue connects Left to Right. With the Pie Rule enabled, Blue may choose Swap on move 2. Online play keeps an amicable Agreed Draw option. Lv.1–5 use calibrated instant MCTS+RAVE; Lv.6 Grandmaster and ◎ Evaluate run the HexHex 18-layer CNN (GNU GPL-3.0-or-later). For an MIT-licensed lightweight edition, use Hex.'
+    rulesText: 'Red connects Top to Bottom; Blue connects Left to Right. With the Pie Rule enabled, Blue may choose Swap on move 2. Online play keeps an amicable Agreed Draw option. Lv.1–5 use calibrated instant MCTS+RAVE; Lv.6 Grandmaster and ◎ Evaluate run the HexHex 18-layer CNN (GNU GPL-3.0-or-later). For an MIT-licensed lightweight edition, use Hex.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    feedback: "Report issue / suggestion / wish"
   },
   'zh-TW': {
     title: '六貫棋大師',
@@ -827,7 +863,9 @@ const MASTER_OVERRIDES = {
     confirmResign: '再按一次認輸',
     setupAlreadyOver: '此盤面已分勝負，請先清除一子再開始。',
     soloAiDesc: 'Lv.1–5 採用校準 MCTS+RAVE 階梯，Lv.6 特級大師與 ◎ 評估採用 HexHex 18 層 AlphaZero 神經網路',
-    rulesText: '紅方（先手）連通上下紅邊，藍方（後手）連通左右藍邊；啟用派規則時第 2 手可交換執色。六貫棋拓撲上無自然和局，線上保留協議平局。Lv.1–5 承繼校準輕量引擎；Lv.6 特級大師與 ◎ 評估內建 HexHex 18 層 CNN（依 GNU GPL-3.0-or-later 授權）；如需 MIT 授權輕量版請改用「六貫棋」。'
+    rulesText: '紅方（先手）連通上下紅邊，藍方（後手）連通左右藍邊；啟用派規則時第 2 手可交換執色。六貫棋拓撲上無自然和局，線上保留協議平局。Lv.1–5 承繼校準輕量引擎；Lv.6 特級大師與 ◎ 評估內建 HexHex 18 層 CNN（依 GNU GPL-3.0-or-later 授權）；如需 MIT 授權輕量版請改用「六貫棋」。',
+    author: "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    feedback: "回報問題／建議／敲碗"
   },
   'zh-CN': {
     title: '六贯棋大师',
@@ -836,7 +874,9 @@ const MASTER_OVERRIDES = {
     confirmClear: '再按一次清空',
     confirmResign: '再按一次认输',
     setupAlreadyOver: '此盘面已分胜负，请先清除一子再开始。',
-    soloAiDesc: 'Lv.1–5 采用校准 MCTS+RAVE 阶梯，Lv.6 特级大师与 ◎ 评估采用 HexHex 18 层 AlphaZero 神经网络'
+    soloAiDesc: 'Lv.1–5 采用校准 MCTS+RAVE 阶梯，Lv.6 特级大师与 ◎ 评估采用 HexHex 18 层 AlphaZero 神经网络',
+    author: "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    feedback: "反馈问题／建议／许愿"
   },
   ja: { title: 'ヘックスマスター', languageLabel: '言語', confirmClear: 'もう一度押して消去', confirmResign: 'もう一度押して投了', setupAlreadyOver: 'すでに勝敗がついています。石を外してから開始してください。' },
   ko: { title: '헥스 마스터', languageLabel: '언어', confirmClear: '다시 눌러 초기화', confirmResign: '다시 눌러 기권', setupAlreadyOver: '이미 승부가 난 국면입니다. 돌을 하나 지운 뒤 시작하세요.' },
@@ -864,109 +904,145 @@ const R163_PATCH = {
     "otherApps": "Other apps",
     "bgThemeLabel": "Page background",
     "bgThemeCustom": "Custom background color",
-    "evalBasisNote": "Against Lv.1–5, win rate reflects expected score vs that AI level. Against Lv.6, 2P, or Study it shows objective search evaluation."
+    "evalBasisNote": "Against Lv.1–5, win rate reflects expected score vs that AI level. Against Lv.6, 2P, or Study it shows objective search evaluation.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "otherApps": "其他工具",
     "bgThemeLabel": "頁面與功能區護眼配色",
     "bgThemeCustom": "自訂背景顏色",
-    "evalBasisNote": "對 Lv.1–5 時勝率會依對手難度換算預期勝率；對 Lv.6、雙人或打譜則顯示客觀引擎評估。"
+    "evalBasisNote": "對 Lv.1–5 時勝率會依對手難度換算預期勝率；對 Lv.6、雙人或打譜則顯示客觀引擎評估。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "otherApps": "其他工具",
     "bgThemeLabel": "页面与功能区护眼配色",
     "bgThemeCustom": "自定义背景颜色",
-    "evalBasisNote": "对 Lv.1–5 时胜率会依对手难度换算预期胜率；对 Lv.6、双人或打谱则显示客观引擎评估。"
+    "evalBasisNote": "对 Lv.1–5 时胜率会依对手难度换算预期胜率；对 Lv.6、双人或打谱则显示客观引擎评估。",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "otherApps": "他のアプリ",
     "bgThemeLabel": "背景とパネル配色",
     "bgThemeCustom": "カスタム背景色",
-    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。"
+    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "otherApps": "다른 앱",
     "bgThemeLabel": "배경 및 패널 색상",
     "bgThemeCustom": "사용자 지정 배경색",
-    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다."
+    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "otherApps": "Otras apps",
     "bgThemeLabel": "Fondo de página",
     "bgThemeCustom": "Color de fondo personalizado",
-    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva."
+    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva.",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "otherApps": "Outros apps",
     "bgThemeLabel": "Fundo da página",
     "bgThemeCustom": "Cor de fundo personalizada",
-    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva."
+    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva.",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "otherApps": "Autres applis",
     "bgThemeLabel": "Arrière-plan de la page",
     "bgThemeCustom": "Couleur de fond personnalisée",
-    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective."
+    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "otherApps": "Weitere Apps",
     "bgThemeLabel": "Seitenhintergrund",
     "bgThemeCustom": "Eigene Hintergrundfarbe",
-    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung."
+    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "otherApps": "Altre app",
     "bgThemeLabel": "Sfondo pagina",
     "bgThemeCustom": "Colore di sfondo personalizzato",
-    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva."
+    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva.",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "otherApps": "Другие приложения",
     "bgThemeLabel": "Фон страницы",
     "bgThemeCustom": "Свой цвет фона",
-    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка."
+    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка.",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "otherApps": "Diğer uygulamalar",
     "bgThemeLabel": "Sayfa arka planı",
     "bgThemeCustom": "Özel arka plan rengi",
-    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir."
+    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir.",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "otherApps": "تطبيقات أخرى",
     "bgThemeLabel": "خلفية الصفحة",
     "bgThemeCustom": "لون خلفية مخصص",
-    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية."
+    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية.",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "otherApps": "अन्य ऐप्स",
     "bgThemeLabel": "पृष्ठभूमि रंग",
     "bgThemeCustom": "कस्टम पृष्ठभूमि रंग",
-    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।"
+    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "otherApps": "অন্যান্য অ্যাপ",
     "bgThemeLabel": "পৃষ্ঠার পটভূমি",
     "bgThemeCustom": "কাস্টম পটভূমির রঙ",
-    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।"
+    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "otherApps": "Aplikasi lain",
     "bgThemeLabel": "Latar halaman",
     "bgThemeCustom": "Warna latar kustom",
-    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif."
+    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "otherApps": "Ứng dụng khác",
     "bgThemeLabel": "Màu nền trang",
     "bgThemeCustom": "Màu nền tùy chỉnh",
-    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan."
+    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan.",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "otherApps": "แอปอื่น ๆ",
     "bgThemeLabel": "สีพื้นหลังหน้า",
     "bgThemeCustom": "สีพื้นหลังกำหนดเอง",
-    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง"
+    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 for (const [k, v] of Object.entries(R163_PATCH)) { if (messages[k]) Object.assign(messages[k], v); }

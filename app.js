@@ -180,6 +180,11 @@
 
   // Audio synthesis (calm wooden click)
   let audioCtx = null;
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', () => {
+    if (!audioCtx || audioCtx.state === 'closed') return;
+    audioCtx.close().catch(() => {});
+    audioCtx = null;
+  });
   function playStoneSound() {
     if (!soundEnabled) return;
     try {

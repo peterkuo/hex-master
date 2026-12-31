@@ -69,3 +69,11 @@
 
 ## 下一步
 - 協調者批次同步 `webApps` 公開清單版號至 `v002`；後續將共用 UI 升級與 `pvp.js`／`site.js` 修正回流 `../hex` 後再恢復單向同步。
+
+## 2026-12-29 · wave3 HEX-MASTER-P2-001
+
+按原題修正操作區與顯示，保留原規則，逐項核對網頁與離線版。 Chrome 本機網頁與離線檔、專案測試 20 項通過，靜態檢查無新增錯誤或警告。v005 僅本機預覽，未提交、未發布。
+
+## T5 靜態回測 · v005
+
+已處理 hardware-missing-pagehide、lifecycle-audio、moreapps-id-nonstandard。Chrome 網頁與離線版、專案測試 20 項及 strict 通過。沿用本機候選，未提交、未發布。

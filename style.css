@@ -940,6 +940,63 @@ textarea {
   }
 }
 
+/* Desktop 2-column R107 full-bleed board layout */
+@media (min-width: 861px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  main.layout {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(304px, 340px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: stretch;
+  }
+  .workspace { display: contents; }
+  .board-stage {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 100%;
+    min-height: 0;
+    padding: 10px;
+  }
+  .board-wrap {
+    width: 100%;
+    max-width: min(100%, calc((100dvh - 44px) * 1.524));
+  }
+  .topbar {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .top-controls { width: 100%; }
+  #levelSelect { flex: 1 1 auto; min-width: 0; }
+  .side-panel {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .move-log {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -947,4 +1004,10 @@ textarea {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+#evalBtn{color:#182e35;background:#f7f3e9}#evalBtn[aria-pressed="true"]{color:white;background:#16594f}
+
+@media (max-width: 860px) {
+  .workspace .side-panel { align-self: stretch; }
 }
